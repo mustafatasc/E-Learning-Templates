@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Şablon Deposu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+                    colors: { primary: '#B91C1C', secondary: '#1E293B', accent: '#10B981' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex h-screen overflow-hidden">
+
+    <!-- SOL MENÜ (SİDEBAR) -->
+    <aside class="w-64 bg-secondary text-white flex flex-col shadow-2xl z-20">
+        <div class="p-6 border-b border-slate-700">
+            <h1 class="text-xl font-black tracking-wider text-white">E-LEARNING</h1>
+            <p class="text-sm font-semibold text-slate-400 mt-1">Şablon ve Yazılım Deposu</p>
+        </div>
+        
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+            <button onclick="filterSelection('all')" class="w-full text-left px-4 py-3 rounded-lg bg-primary font-bold text-white transition hover:bg-red-800">Tüm Sayfalar</button>
+            <button onclick="filterSelection('konu')" class="w-full text-left px-4 py-3 rounded-lg text-slate-300 font-semibold transition hover:bg-slate-800 hover:text-white">Konu Anlatımları</button>
+            <button onclick="filterSelection('etkinlik')" class="w-full text-left px-4 py-3 rounded-lg text-slate-300 font-semibold transition hover:bg-slate-800 hover:text-white">Etkileşimli Etkinlikler</button>
+        </nav>
+
+        <div class="p-4 border-t border-slate-700">
+            <div class="text-xs text-slate-400 text-center font-medium">Articulate Entegrasyon Altyapısı</div>
+        </div>
+    </aside>
+
+    <!-- SAĞ İÇERİK ALANI -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-slate-50">
+        
+        <!-- Üst Bar -->
+        <header class="h-20 bg-white shadow-sm flex items-center px-8 flex-shrink-0 z-10">
+            <h2 class="text-2xl font-extrabold text-slate-800" id="category-title">Tüm Sayfalar</h2>
+        </header>
+
+        <!-- Galeri Grid -->
+        <div class="flex-1 overflow-y-auto p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="gallery-grid">
+                
+                <!-- ÖRNEK KART: KONU ANLATIMI 1 -->
+                <div class="filter-item konu bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="h-32 bg-slate-100 flex items-center justify-center border-b border-slate-100 relative">
+                        <span class="absolute top-3 left-3 bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded">Konu Anlatımı</span>
+                        <svg class="w-12 h-12 text-slate-300" fill="currentColor" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">İki Sütunlu Bölünmüş Ekran</h3>
+                        <p class="text-xs text-slate-500 font-medium mb-4 flex-1">Sol tarafta metin ve ses kontrolleri, sağ tarafta destekleyici SVG çizimi barındıran temel şablon.</p>
+                        <div class="flex gap-2 mt-auto">
+                            <a href="orijinaller/konu_anlatim_01.html" target="_blank" class="flex-1 text-center bg-slate-100 text-slate-600 text-xs font-bold py-2 rounded-lg hover:bg-slate-200 transition">Orijinali Gör</a>
+                            <a href="sablonlar/tpl_01_bolunmus_ekran.html" target="_blank" class="flex-1 text-center bg-primary text-white text-xs font-bold py-2 rounded-lg hover:bg-red-800 transition">Şablonu Al</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÖRNEK KART: ETKİNLİK 1 -->
+                <div class="filter-item etkinlik bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="h-32 bg-slate-100 flex items-center justify-center border-b border-slate-100 relative">
+                        <span class="absolute top-3 left-3 bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-1 rounded">Etkinlik</span>
+                        <svg class="w-12 h-12 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">Boşluk Doldurma (Cümle)</h3>
+                        <p class="text-xs text-slate-500 font-medium mb-4 flex-1">Sol paneldeki eksik cümlelere sağ havuzdan kelime sürükleme etkileşimi (Otomatik kontrollü).</p>
+                        <div class="flex gap-2 mt-auto">
+                            <a href="orijinaller/bosluk_doldurma_1.html" target="_blank" class="flex-1 text-center bg-slate-100 text-slate-600 text-xs font-bold py-2 rounded-lg hover:bg-slate-200 transition">Orijinali Gör</a>
+                            <a href="sablonlar/act_01_bosluk_doldurma.html" target="_blank" class="flex-1 text-center bg-accent text-white text-xs font-bold py-2 rounded-lg hover:bg-emerald-600 transition">Şablonu Al</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diğer 20 kart bu yapı kopyalanarak çoğaltılacak -->
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FİLTRELEME SCRİPTİ -->
+    <script>
+        function filterSelection(c) {
+            var x, i;
+            x = document.getElementsByClassName("filter-item");
+            if (c == "all") c = "";
+            for (i = 0; i < x.length; i++) {
+                x[i].style.display = "none";
+                if (x[i].className.indexOf(c) > -1) {
+                    x[i].style.display = "flex";
+                }
+            }
+            
+            // Başlık Güncelleme
+            const title = document.getElementById("category-title");
+            if(c == "konu") title.innerText = "Konu Anlatımları";
+            else if(c == "etkinlik") title.innerText = "Etkileşimli Etkinlikler";
+            else title.innerText = "Tüm Sayfalar";
+            
+            // Buton aktiflik durumu
+            const buttons = document.querySelectorAll("nav button");
+            buttons.forEach(btn => {
+                btn.classList.remove("bg-primary", "text-white");
+                btn.classList.add("text-slate-300", "bg-transparent");
+            });
+            event.currentTarget.classList.remove("text-slate-300", "bg-transparent");
+            event.currentTarget.classList.add("bg-primary", "text-white");
+        }
+    </script>
+</body>
+</html>
